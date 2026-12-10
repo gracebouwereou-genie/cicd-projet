@@ -1,19 +1,17 @@
-#Push main
-#Lancer les tests
-#Build
+# 1. Push main
+# 2. Lancer les tests
+# 3. Build
 #Push sur docker hub
 
 #Declencheur
-
 on:
   push:
     branches: ['main']
 
 #Jobs
-
 jobs:
-  #Jobs buil
-  exempl_job:
+  #Jobs d'example
+  exampl_job:
     # Environnement de travail
     runs-on: ubuntu-slim
     steps:
@@ -27,5 +25,8 @@ jobs:
   test_api:
     runs-on: ubuntu-slim
     steps:
+      # 1. réccupérer le projet dans le runner
+      - uses: actions/checkout@v4
+      # 2. exécuter le test
       - name: "Test api endpoints"
         run: node test.js 
